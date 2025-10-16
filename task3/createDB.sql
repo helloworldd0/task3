@@ -1,0 +1,21 @@
+IF DB_ID(N'TaskDB') IS NULL
+BEGIN
+    CREATE DATABASE [TaskDB];
+END
+GO
+
+USE [TaskDB];
+GO
+
+IF OBJECT_ID(N'dbo.Tasks', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Tasks
+    (
+        Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+        Title NVARCHAR(250) NOT NULL,
+        Description NVARCHAR(MAX) NULL,
+        IsCompleted BIT NOT NULL DEFAULT 0,
+        CreatedAt DATETIME NOT NULL DEFAULT GETDATE()
+    );
+END
+GO
